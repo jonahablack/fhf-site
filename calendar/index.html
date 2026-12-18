@@ -102,254 +102,131 @@
 <h1 class="entry-title ">Calendar</h1></header>
 <div class="entry-content">
 <style id="fhf-cal-css">
-#fhf-cal{--blue:var(--il-blue,#13294B);--orange:var(--il-orange,#FF5F05);--line:#dde2e9;--muted:#5e6b7d;--soft:#f5f7fa;
-  --c-lecture:#13294B;--c-lecture-bg:#e7ecf4;--c-lunch:#C84113;--c-lunch-bg:#fff0e6;--c-reading:#007E8E;--c-reading-bg:#e0f2f4;
-  font-family:var(--il-font-sans);color:#1d2733;margin:.25rem 0 3rem}
-#fhf-cal *{box-sizing:border-box}
-#fhf-cal h2,#fhf-cal h3{margin:0;padding:0;border:0;color:var(--blue)}
-#fhf-cal button{font-family:inherit}
-#fhf-cal .fhf-lede{max-width:52rem;font-size:1.125rem;line-height:1.6;margin:0 0 1.75rem}
-
-/* sync banner */
-#fhf-cal .fhf-sync{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2rem;padding:1.5rem 1.75rem;margin-bottom:1.75rem;
-  background:linear-gradient(120deg,#13294B 0%,#1d3a66 100%);color:#fff;border-radius:.75rem;position:relative;overflow:hidden}
-#fhf-cal .fhf-sync::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(255,255,255,.07);pointer-events:none}
-#fhf-cal .fhf-sync__text{flex:1 1 22rem;position:relative;z-index:1}
-#fhf-cal .fhf-sync h2{color:#fff;font:700 1.35rem/1.2 var(--il-font-heading);margin-bottom:.4rem}
-#fhf-cal .fhf-sync p{margin:0;color:#d5deea;font-size:1rem;line-height:1.5}
-#fhf-cal .fhf-sync__actions{display:flex;flex-wrap:wrap;gap:.6rem;position:relative;z-index:1}
-#fhf-cal .fhf-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1rem;border-radius:.4rem;border:2px solid transparent;font:700 .95rem/1 var(--il-font-sans);
-  text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s;white-space:nowrap}
-#fhf-cal .fhf-btn svg{width:18px;height:18px;flex:none}
-#fhf-cal .fhf-btn--solid{background:#fff;color:var(--blue)}
-#fhf-cal .fhf-btn--solid:hover{background:#e7ecf4;transform:translateY(-1px)}
-#fhf-cal .fhf-btn--ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35)}
-#fhf-cal .fhf-btn--ghost:hover{background:#fff;color:var(--blue)}
-#fhf-cal .fhf-btn[aria-disabled="true"]{cursor:default;opacity:.8}
-#fhf-cal .fhf-btn[aria-disabled="true"]:hover{background:rgba(255,255,255,.08);color:#fff;transform:none}
-#fhf-cal .fhf-soon{font:700 .62rem/1 var(--il-font-sans);letter-spacing:.08em;text-transform:uppercase;padding:.22rem .4rem;border-radius:999px;background:rgba(255,255,255,.18);color:#fff}
-#fhf-cal .fhf-btn:focus-visible,#fhf-cal button:focus-visible,#fhf-cal a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-
-/* filters */
-#fhf-cal .fhf-sync .fhf-btn:focus-visible{outline-color:#fff}
-#fhf-cal .fhf-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1rem}
-#fhf-cal .fhf-filters__label{font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:.25rem}
-#fhf-cal .fhf-chip{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .8rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:#1d2733;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .15s}
-#fhf-cal .fhf-chip .fhf-dot{width:10px;height:10px;border-radius:50%}
-#fhf-cal .fhf-chip[aria-pressed="false"]{color:#8a94a3;background:var(--soft)}
-#fhf-cal .fhf-chip[aria-pressed="false"] .fhf-dot{opacity:.3}
-#fhf-cal .fhf-chip:hover{border-color:var(--blue)}
-
-/* layout */
-#fhf-cal .fhf-layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(17rem,1fr);gap:1.5rem;align-items:start}
-@media (max-width:991px){#fhf-cal .fhf-layout{grid-template-columns:1fr}}
-
-/* month */
-#fhf-cal .fhf-month{background:#fff;border:1px solid var(--line);border-radius:.75rem;overflow:hidden;box-shadow:0 1px 3px rgba(19,41,75,.06)}
-#fhf-cal .fhf-month__head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
-#fhf-cal .fhf-month__title{font:700 1.5rem/1.1 var(--il-font-heading)}
-#fhf-cal .fhf-month__title span{font-weight:400;color:var(--muted)}
-#fhf-cal .fhf-month__nav{display:flex;align-items:center;gap:.4rem}
-#fhf-cal .fhf-icon-btn{width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--blue);cursor:pointer;transition:all .15s}
-#fhf-cal .fhf-icon-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-#fhf-cal .fhf-icon-btn svg{width:18px;height:18px}
-#fhf-cal .fhf-today-btn{height:2.4rem;padding:0 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--blue);font-weight:700;cursor:pointer}
-#fhf-cal .fhf-today-btn:hover{border-color:var(--blue)}
-#fhf-cal .fhf-weekdays,#fhf-cal .fhf-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-#fhf-cal .fhf-weekdays div{padding:.6rem .5rem;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;background:var(--soft);border-bottom:1px solid var(--line)}
-#fhf-cal .fhf-day{min-height:7.25rem;padding:.4rem .4rem .5rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:.25rem}
-#fhf-cal .fhf-day:nth-child(7n){border-right:0}
-#fhf-cal .fhf-day--out{background:#fafbfc}
-#fhf-cal .fhf-day--out .fhf-num{color:#b3bac5}
-#fhf-cal .fhf-day--weekend{background:#fcfcfd}
-#fhf-cal .fhf-num{align-self:flex-end;width:1.85rem;height:1.85rem;display:grid;place-items:center;border-radius:50%;font-size:.92rem;font-weight:600;color:#3a4656}
-#fhf-cal .fhf-day--today .fhf-num{background:var(--orange);color:#fff}
-#fhf-cal .fhf-pill{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--c);background:var(--bg);color:#1d2733;border-radius:.3rem;padding:.3rem .4rem;
-  font-size:.8rem;line-height:1.2;cursor:pointer;overflow:hidden;transition:transform .12s,box-shadow .12s}
-#fhf-cal .fhf-pill:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(19,41,75,.15)}
-#fhf-cal .fhf-pill b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fhf-cal .fhf-pill small{display:block;color:var(--muted);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fhf-cal .fhf-past{opacity:.62}
-@media (max-width:640px){
-  #fhf-cal .fhf-day{min-height:3.6rem;padding:.25rem;align-items:center}
-  #fhf-cal .fhf-num{align-self:center;width:1.6rem;height:1.6rem;font-size:.82rem}
-  #fhf-cal .fhf-pill{width:.6rem;height:.6rem;padding:0;border:0;border-radius:50%;background:var(--c);display:inline-block}
-  #fhf-cal .fhf-pill b,#fhf-cal .fhf-pill small{display:none}
-  #fhf-cal .fhf-day .fhf-pills{display:flex;gap:.2rem;justify-content:center;flex-wrap:wrap}
-  #fhf-cal .fhf-month__title{font-size:1.1rem}
-  #fhf-cal .fhf-month__head{padding:.75rem;gap:.5rem}
-  #fhf-cal .fhf-month__nav{gap:.25rem}
-  #fhf-cal .fhf-today-btn{height:2.1rem;padding:0 .7rem;font-size:.85rem}
-  #fhf-cal .fhf-icon-btn{width:2.1rem;height:2.1rem}
-  #fhf-cal .fhf-sync{padding:1.25rem}
-  #fhf-cal .fhf-weekdays div{font-size:.65rem;letter-spacing:.04em;padding:.5rem .1rem}
+/* Month grid only; everything else uses the theme's own block styles. */
+#fhf-cal{--c-lecture:var(--il-blue,#13294B);--c-lunch:#1D58A7;--c-reading:#007E8E;--grid:#c8ccd1}
+#fhf-cal .fhf-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem;margin:0 0 .75rem}
+#fhf-cal .fhf-head h2{margin:0}
+#fhf-cal .fhf-nav{display:flex;gap:1.25rem;font-weight:700}
+#fhf-cal .fhf-nav button{background:none;border:0;padding:0;color:var(--il-blue);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+#fhf-cal .fhf-nav button:hover{text-decoration:none}
+#fhf-cal table.fhf-grid{width:100%;table-layout:fixed;border-collapse:collapse;margin:0}
+#fhf-cal .fhf-grid th{background:var(--il-cloud-1);border:1px solid var(--grid);padding:.4rem;font-weight:700;font-size:.9rem;text-align:left}
+#fhf-cal .fhf-grid td{border:1px solid var(--grid);vertical-align:top;height:6.5rem;padding:.35rem .4rem;background:#fff}
+#fhf-cal .fhf-grid td.fhf-out{background:#f7f7f8;color:#8a8f96}
+#fhf-cal .fhf-n{display:inline-block;min-width:1.6rem;font-weight:700;font-size:.95rem}
+#fhf-cal td.fhf-today .fhf-n{background:var(--il-blue);color:#fff;text-align:center}
+#fhf-cal .fhf-ev{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid var(--c);padding:0 0 0 .35rem;margin:.3rem 0 0;
+  font:inherit;font-size:.85rem;line-height:1.25;color:var(--il-blue);text-decoration:underline;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fhf-cal .fhf-ev:hover{text-decoration:none}
+#fhf-cal .fhf-key{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin:.75rem 0 0;padding:0;list-style:none;font-size:.95rem}
+#fhf-cal .fhf-key li{margin:0;padding-left:.6rem;border-left:3px solid var(--c)}
+#fhf-cal .fhf-list p{margin:0 0 .6rem}
+#fhf-cal .fhf-list button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--il-blue);text-decoration:underline;cursor:pointer}
+#fhf-cal dialog{width:min(40rem,calc(100vw - 2rem));max-height:calc(100vh - 3rem);overflow:auto;border:1px solid var(--grid);border-top:6px solid var(--il-blue);padding:1.5rem 1.75rem}
+#fhf-cal dialog::backdrop{background:rgba(19,41,75,.5)}
+#fhf-cal dialog h2{margin:0 0 .25rem}
+#fhf-cal dialog .fhf-close{float:right;background:none;border:0;font:inherit;font-weight:700;color:var(--il-blue);text-decoration:underline;cursor:pointer;padding:0;margin-left:1rem}
+#fhf-cal dialog .fhf-photo{float:left;width:96px;height:96px;object-fit:cover;margin:0 1.25rem .75rem 0}
+#fhf-cal dialog .wp-block-buttons{clear:both;display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+#fhf-cal button:focus-visible,#fhf-cal a:focus-visible{outline:2px solid var(--il-blue);outline-offset:2px}
+#fhf-cal .wp-block-button__link{display:inline-block}
+@media (max-width:700px){
+  #fhf-cal .has-background{padding:1.25rem!important}
+  #fhf-cal .fhf-grid th{font-size:.75rem;padding:.3rem .2rem}
+  #fhf-cal .fhf-grid td{height:3.75rem;padding:.2rem}
+  #fhf-cal .fhf-ev{font-size:0;height:.55rem;border-left-width:0;background:var(--c);margin-top:.25rem}
 }
-#fhf-cal .fhf-pills{display:flex;flex-direction:column;gap:.25rem}
-
-/* agenda */
-#fhf-cal .fhf-agenda{background:#fff;border:1px solid var(--line);border-radius:.75rem;padding:1.25rem;box-shadow:0 1px 3px rgba(19,41,75,.06)}
-#fhf-cal .fhf-agenda h2{font:700 1.15rem/1.2 var(--il-font-heading);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem}
-#fhf-cal .fhf-agenda h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
-#fhf-cal .fhf-agenda h3{font:700 .78rem/1 var(--il-font-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .7rem}
-#fhf-cal .fhf-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
-#fhf-cal .fhf-list li{margin:0;padding:0}
-#fhf-cal .fhf-item{width:100%;display:flex;gap:.85rem;align-items:center;text-align:left;padding:.65rem;border-radius:.5rem;border:1px solid var(--line);background:#fff;cursor:pointer;transition:all .15s}
-#fhf-cal .fhf-item:hover{border-color:var(--c);box-shadow:0 4px 12px rgba(19,41,75,.1)}
-#fhf-cal .fhf-date{flex:none;width:3.3rem;text-align:center;border-radius:.4rem;background:var(--bg);color:var(--c);padding:.4rem 0}
-#fhf-cal .fhf-date small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-#fhf-cal .fhf-date strong{display:block;font:700 1.35rem/1 var(--il-font-heading)}
-#fhf-cal .fhf-item__text{min-width:0}
-#fhf-cal .fhf-item__series{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
-#fhf-cal .fhf-item__title{display:block;font-weight:700;color:#1d2733;line-height:1.25;margin:.1rem 0}
-#fhf-cal .fhf-item__meta{display:block;font-size:.82rem;color:var(--muted)}
-#fhf-cal .fhf-empty{padding:1rem;border-radius:.5rem;background:var(--soft);border:1px dashed #c6cdd8;font-size:.95rem;line-height:1.5;color:#3a4656}
-#fhf-cal .fhf-empty a{color:var(--blue);font-weight:700}
-
-/* dialog */
-#fhf-cal dialog.fhf-dialog{width:min(36rem,calc(100vw - 2rem));max-height:calc(100vh - 3rem);padding:0;border:0;border-radius:.9rem;box-shadow:0 24px 60px rgba(10,20,40,.35);overflow:auto;color:#1d2733}
-#fhf-cal dialog.fhf-dialog::backdrop{background:rgba(13,26,48,.55);backdrop-filter:blur(2px)}
-#fhf-cal dialog[open]{animation:fhfIn .18s ease-out}
-@keyframes fhfIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-#fhf-cal .fhf-d__band{height:8px;background:var(--c)}
-#fhf-cal .fhf-d__inner{padding:1.5rem 1.75rem 1.75rem}
-#fhf-cal .fhf-d__top{display:flex;gap:1rem;align-items:flex-start}
-#fhf-cal .fhf-d__photo{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--bg)}
-#fhf-cal .fhf-d__series{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
-#fhf-cal .fhf-d__title{font:700 1.45rem/1.2 var(--il-font-heading);margin:.2rem 0 .3rem !important}
-#fhf-cal .fhf-d__speaker{font-size:1.05rem;color:#3a4656}
-#fhf-cal .fhf-d__close{margin-left:auto;flex:none}
-#fhf-cal .fhf-d__meta{list-style:none;margin:1.25rem 0;padding:1rem 1.1rem;background:var(--soft);border-radius:.5rem;display:flex;flex-direction:column;gap:.55rem}
-#fhf-cal .fhf-d__meta li{display:flex;gap:.65rem;align-items:flex-start;margin:0;line-height:1.35}
-#fhf-cal .fhf-d__meta svg{width:18px;height:18px;flex:none;color:var(--c);margin-top:1px}
-#fhf-cal .fhf-d__desc{font-size:1rem;line-height:1.6;margin:0 0 1.25rem}
-#fhf-cal .fhf-d__actions{display:flex;flex-wrap:wrap;gap:.6rem}
-#fhf-cal .fhf-d__actions .fhf-btn--primary{background:var(--blue);color:#fff}
-#fhf-cal .fhf-d__actions .fhf-btn--primary:hover{background:#0c1a30}
-#fhf-cal .fhf-d__actions .fhf-btn--outline{background:#fff;color:var(--blue);border-color:var(--blue)}
-#fhf-cal .fhf-d__actions .fhf-btn--outline:hover{background:var(--blue);color:#fff}
-#fhf-cal .fhf-d__actions .fhf-btn--link{background:none;color:var(--blue);text-decoration:underline;padding-left:.25rem;padding-right:.25rem}
-#fhf-cal .fhf-note{font-size:.85rem;color:var(--muted);margin:1.5rem 0 0}
-@media (prefers-reduced-motion:reduce){#fhf-cal *{transition:none!important;animation:none!important}}
 </style>
 
 <div id="fhf-cal">
-  <p class="fhf-lede">Public lectures, lunch talks, reading groups, and other Forum gatherings, all in one place. Select any event for details, or add it straight to your own calendar.</p>
+<p class="wp-block-paragraph">Public lectures, lunch talks, and reading groups hosted by the Forum. All events are free and open to all. Select an event for details, or to add it to your own calendar.</p>
 
-  <section class="fhf-sync" aria-labelledby="fhf-sync-title">
-    <div class="fhf-sync__text">
-      <h2 id="fhf-sync-title">Keep Forum events on your calendar</h2>
-      <p>A live calendar you can subscribe to in Google or Apple Calendar is on its way. Until then, download the full schedule or add events one at a time.</p>
-    </div>
-    <div class="fhf-sync__actions">
-      <button type="button" class="fhf-btn fhf-btn--solid" id="fhf-dl-all">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        Download schedule (.ics)</button>
-      <a class="fhf-btn fhf-btn--ghost" id="fhf-sub-google" role="link" aria-disabled="true">Google Calendar <span class="fhf-soon">Soon</span></a>
-      <a class="fhf-btn fhf-btn--ghost" id="fhf-sub-apple" role="link" aria-disabled="true">Apple Calendar <span class="fhf-soon">Soon</span></a>
-    </div>
-  </section>
+<div class="has-il-cloud-1-background-color has-background" style="padding:2rem 2.25rem;margin:1.5rem 0 2.5rem">
+<p class="has-large-font-size wp-block-paragraph" style="margin-top:0">Add Forum events to your calendar</p>
+<p class="wp-block-paragraph" id="fhf-sub-text">Subscription links for Google Calendar and Apple Calendar will be posted here soon. In the meantime, you can download the full schedule (works with Apple Calendar, Outlook, and Google Calendar), or add individual events from the calendar below.</p>
+<div class="wp-block-buttons is-layout-flex" style="display:flex;flex-wrap:wrap;gap:.75rem">
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#" id="fhf-dl-all">Download the schedule (.ics)</a></div>
+<div class="wp-block-button" id="fhf-sub-google-wrap" hidden><a class="wp-block-button__link wp-element-button" id="fhf-sub-google" target="_blank" rel="noopener">Subscribe in Google Calendar</a></div>
+<div class="wp-block-button" id="fhf-sub-apple-wrap" hidden><a class="wp-block-button__link wp-element-button" id="fhf-sub-apple">Subscribe in Apple Calendar</a></div>
+</div>
+</div>
 
-  <div class="fhf-filters" role="group" aria-label="Show event series" id="fhf-filters"><span class="fhf-filters__label">Show</span></div>
+<div class="fhf-head">
+<h2 class="wp-block-heading" style="font-size:25px" id="fhf-month-title" aria-live="polite"></h2>
+<div class="fhf-nav"><button type="button" id="fhf-prev"></button><button type="button" id="fhf-today">This month</button><button type="button" id="fhf-next"></button></div>
+</div>
+<table class="fhf-grid" aria-labelledby="fhf-month-title">
+<thead><tr><th scope="col" abbr="Sunday">Sun</th><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th></tr></thead>
+<tbody id="fhf-days"></tbody>
+</table>
+<ul class="fhf-key">
+<li style="--c:var(--c-lecture)">Public Lectures</li>
+<li style="--c:var(--c-lunch)">Lunch Talks</li>
+<li style="--c:var(--c-reading)">AI and Human Learning Reading Group</li>
+</ul>
 
-  <div class="fhf-layout">
-    <section class="fhf-month" aria-labelledby="fhf-month-title">
-      <header class="fhf-month__head">
-        <h2 class="fhf-month__title" id="fhf-month-title" aria-live="polite"></h2>
-        <div class="fhf-month__nav">
-          <button type="button" class="fhf-today-btn" id="fhf-today">Today</button>
-          <button type="button" class="fhf-icon-btn" id="fhf-prev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-          <button type="button" class="fhf-icon-btn" id="fhf-next" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        </div>
-      </header>
-      <div class="fhf-weekdays" aria-hidden="true"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
-      <div class="fhf-days" id="fhf-days"></div>
-    </section>
+<div style="height:40px" aria-hidden="true" class="wp-block-spacer"></div>
+<div class="has-il-cloud-1-background-color has-background" style="padding:2rem 2.25rem">
+<p class="has-large-font-size wp-block-paragraph" style="margin-top:0">Upcoming Events</p>
+<div class="fhf-list" id="fhf-upcoming"></div>
+<p class="wp-block-paragraph" style="margin-top:1.5rem;font-weight:700">Earlier this year</p>
+<div class="fhf-list" id="fhf-recent"></div>
+</div>
 
-    <aside class="fhf-agenda" aria-labelledby="fhf-agenda-title">
-      <h2 id="fhf-agenda-title">Upcoming</h2>
-      <div id="fhf-agenda"></div>
-    </aside>
-  </div>
+<p class="wp-block-paragraph" style="margin-top:1.5rem">All times are Central Time. Lunch talk times and rooms are announced in the <a href="../newsletter/">newsletter</a>; <a href="../mailing-list/">join the mailing list</a> to receive it.</p>
 
-  <p class="fhf-note">All times are Central Time. Lunch talk times and rooms are announced in the <a href="../newsletter/">Forum newsletter</a>; <a href="../mailing-list/">join the mailing list</a> to receive them.</p>
-
-  <dialog class="fhf-dialog" id="fhf-dialog" aria-labelledby="fhf-d-title">
-    <div class="fhf-d__band"></div>
-    <div class="fhf-d__inner">
-      <div class="fhf-d__top">
-        <img class="fhf-d__photo" id="fhf-d-photo" alt="" hidden>
-        <div>
-          <div class="fhf-d__series" id="fhf-d-series"></div>
-          <h3 class="fhf-d__title" id="fhf-d-title"></h3>
-          <div class="fhf-d__speaker" id="fhf-d-speaker"></div>
-        </div>
-        <button type="button" class="fhf-icon-btn fhf-d__close" id="fhf-d-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-      </div>
-      <ul class="fhf-d__meta">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="fhf-d-date"></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="fhf-d-time"></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="fhf-d-place"></span></li>
-      </ul>
-      <p class="fhf-d__desc" id="fhf-d-desc"></p>
-      <div class="fhf-d__actions">
-        <a class="fhf-btn fhf-btn--primary" id="fhf-d-google" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Google Calendar</a>
-        <button type="button" class="fhf-btn fhf-btn--outline" id="fhf-d-ics">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Apple / Outlook (.ics)</button>
-        <a class="fhf-btn fhf-btn--link" id="fhf-d-more">Event page &rarr;</a>
-      </div>
-    </div>
-  </dialog>
+<dialog id="fhf-dialog" aria-labelledby="fhf-d-title">
+<button type="button" class="fhf-close" id="fhf-d-close">Close</button>
+<img class="fhf-photo" id="fhf-d-photo" alt="" hidden>
+<p class="wp-block-paragraph" style="margin:0 0 .25rem;font-weight:700" id="fhf-d-series"></p>
+<h2 class="wp-block-heading" style="font-size:25px" id="fhf-d-title"></h2>
+<p class="wp-block-paragraph" style="margin:0" id="fhf-d-speaker"></p>
+<p class="wp-block-paragraph" style="clear:both;margin-top:1rem"><strong id="fhf-d-when"></strong><br><span id="fhf-d-place"></span></p>
+<p class="wp-block-paragraph" id="fhf-d-desc"></p>
+<p class="wp-block-paragraph"><a id="fhf-d-more">More information →</a></p>
+<div class="wp-block-buttons">
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" id="fhf-d-google" target="_blank" rel="noopener">Add to Google Calendar</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#" id="fhf-d-ics">Add to Apple Calendar / Outlook</a></div>
+</div>
+</dialog>
 </div>
 
 <script>
 (function () {
-  /* ------------------------------------------------------------------
-     CONFIGURATION
-     When the Forum's shared calendar exists, fill these in and the
-     "Google Calendar" / "Apple Calendar" subscribe buttons turn on.
-       GOOGLE_CALENDAR_ID: Google Calendar > Settings > (calendar) >
-                           Integrate calendar > Calendar ID
-       ICS_FEED_URL:       the calendar's public iCal (.ics) address,
-                           used for Apple Calendar / Outlook.
-     ------------------------------------------------------------------ */
+  /* CONFIGURATION: when the Forum's shared calendar exists, fill these in and
+     "Subscribe" buttons appear in the grey box at the top of the page.
+       GOOGLE_CALENDAR_ID: Google Calendar > Settings > (calendar) > Integrate calendar > Calendar ID
+       ICS_FEED_URL:       the calendar's public iCal (.ics) address (for Apple Calendar / Outlook) */
   var GOOGLE_CALENDAR_ID = "";
   var ICS_FEED_URL = "";
   var TZ = "America/Chicago";
 
-  var SERIES = {
-    lecture: { label: "Public Lecture", plural: "Public Lectures", c: "var(--c-lecture)", bg: "var(--c-lecture-bg)" },
-    lunch:   { label: "Lunch Talk", plural: "Lunch Talks", c: "var(--c-lunch)", bg: "var(--c-lunch-bg)" },
-    reading: { label: "AI & Human Learning", plural: "Reading Group", c: "var(--c-reading)", bg: "var(--c-reading-bg)" }
-  };
-
-  var CIF = "1405 W Springfield Ave, Urbana, IL 61801";
-  var GREGORY = "810 S Wright St, Urbana, IL 61801";
+  var SERIES = { lecture: "Public Lecture", lunch: "Lunch Talk", reading: "AI and Human Learning Reading Group" };
+  var CIF = "1405 W Springfield Ave, Urbana, IL 61801", GREGORY = "810 S Wright St, Urbana, IL 61801";
   var LUNCH_DESC = "An informal works-in-progress talk on research related to human flourishing in a digital age. Lunch is provided, usually 10\u201315 minutes before the talk. Open to all.";
-  var READING_DESC = "A reading group on how artificial intelligence and the broader digital environment are reshaping human learning. For readings, contact job39@illinois.edu.";
+  var READING_DESC = "A reading group on how artificial intelligence and the broader digital environment are reshaping human learning. For readings or more information, contact job39@illinois.edu.";
 
-  /* Events: edit this list to add or change events. Dates are YYYY-MM-DD; times are 24-hour Central Time. */
+  /* Events: dates are YYYY-MM-DD; times are 24-hour Central Time. Leave start/end out if the time is not yet announced. */
   var EVENTS = [
     { series: "lecture", date: "2026-10-07", start: "17:30", end: "19:00", title: "What Is Medicine\u2019s Place in a Well-Lived Life?", speaker: "Farr Curlin", affil: "Duke University",
-      place: "Campus Instructional Facility, Room 2035", address: CIF, photo: "../wp-content/uploads/2026/08/Farr-A-C-1-edited.jpg", url: "../page-4/fall-2026/",
-      desc: "What kind of activity is medicine, and what is it for? Physician-ethicist Farr Curlin argues that medicine is for the patient\u2019s health, objectively understood, and that to contribute to human flourishing it must do less rather than more." },
+      place: "CIF 2035", placeLong: "Campus Instructional Facility, Room 2035", address: CIF, photo: "../wp-content/uploads/2026/08/Farr-A-C-1-edited.jpg", url: "../page-4/fall-2026/",
+      desc: "What kind of activity is medicine, and what is it for? Physician-ethicist Farr Curlin argues that medicine is for the patient\u2019s health, objectively understood, and that if medicine is to contribute to human flourishing, it must do less rather than more." },
     { series: "lecture", date: "2026-10-28", start: "17:30", end: "19:00", title: "What Should Data Ecosystems Be For?", speaker: "Raul Castro Fernandez", affil: "University of Chicago",
-      place: "Campus Instructional Facility, Room 4029", address: CIF, photo: "../wp-content/uploads/2026/08/raul-head.webp", url: "../page-4/fall-2026/",
-      desc: "Information about us, and information we and others produce, flows through complex ecosystems of people, platforms, and machines. These dataflows shape what we know, who has power, and who captures value, yet we have little ability to understand or shape them." },
+      place: "CIF 4029", placeLong: "Campus Instructional Facility, Room 4029", address: CIF, photo: "../wp-content/uploads/2026/08/raul-head.webp", url: "../page-4/fall-2026/",
+      desc: "Information about us, and information we and others produce, flows through complex ecosystems of people, organizations, platforms, and machines. These dataflows affect what we know, who has power, and who captures value, yet we have relatively little ability to understand or shape them." },
     { series: "lecture", date: "2026-11-19", start: "17:30", end: "19:00", title: "Welcome to the Unicontext", speaker: "Agnes Callard", affil: "University of Chicago",
-      place: "Campus Instructional Facility, Room 2035", address: CIF, photo: "../wp-content/uploads/2026/08/Agnes_Callard.jpg", url: "../page-4/fall-2026/",
-      desc: "The defining transition of contemporary life, Callard argues, is the collapse of distinct social contexts into one, which explains negativity bias, struggles with attention, polarization, the proliferation of advice, and more." },
-    { series: "lunch", date: "2026-08-25", title: "Lunch Talk", speaker: "Alison Duncan Kerr", place: "Announced in the Forum newsletter", url: "../talks-and-workshops/", desc: LUNCH_DESC },
-    { series: "lunch", date: "2026-09-02", title: "Lunch Talk", speaker: "Theodore Boone", place: "Announced in the Forum newsletter", url: "../talks-and-workshops/", desc: LUNCH_DESC },
-    { series: "lunch", date: "2026-10-27", title: "Lunch Talk", speaker: "Ana Itzel L\u00f3pez Romero", place: "Announced in the Forum newsletter", url: "../talks-and-workshops/", desc: LUNCH_DESC },
-    { series: "lunch", date: "2026-12-01", title: "Lunch Talk", speaker: "Naomi Simmons-Thorne", place: "Announced in the Forum newsletter", url: "../talks-and-workshops/", desc: LUNCH_DESC },
-    { series: "reading", date: "2026-09-01", start: "12:00", end: "13:30", title: "AI and Human Learning Reading Group", place: "Gregory Hall, Room 107", address: GREGORY, url: "../rethinking-teaching-and-learning-in-the-age-of-ai/", desc: READING_DESC },
-    { series: "reading", date: "2026-10-06", start: "12:00", end: "13:30", title: "AI and Human Learning Reading Group", place: "Gregory Hall, Room 107", address: GREGORY, url: "../rethinking-teaching-and-learning-in-the-age-of-ai/", desc: READING_DESC },
-    { series: "reading", date: "2026-11-03", start: "12:00", end: "13:30", title: "AI and Human Learning Reading Group", place: "Gregory Hall, Room 107", address: GREGORY, url: "../rethinking-teaching-and-learning-in-the-age-of-ai/", desc: READING_DESC },
-    { series: "reading", date: "2026-12-08", start: "12:00", end: "13:30", title: "AI and Human Learning Reading Group", place: "Gregory Hall, Room 107", address: GREGORY, url: "../rethinking-teaching-and-learning-in-the-age-of-ai/", desc: READING_DESC }
+      place: "CIF 2035", placeLong: "Campus Instructional Facility, Room 2035", address: CIF, photo: "../wp-content/uploads/2026/08/Agnes_Callard.jpg", url: "../page-4/fall-2026/",
+      desc: "The defining transition of contemporary life is the collapse of distinct social contexts into one. This change explains many distinctive features of our world: negativity bias, struggles with attention, polarization, the proliferation of advice, and more." },
+    { series: "lunch", date: "2026-08-25", speaker: "Alison Duncan Kerr", url: "../talks-and-workshops/", desc: LUNCH_DESC },
+    { series: "lunch", date: "2026-09-02", speaker: "Theodore Boone", url: "../talks-and-workshops/", desc: LUNCH_DESC },
+    { series: "lunch", date: "2026-10-27", speaker: "Ana Itzel L\u00f3pez Romero", url: "../talks-and-workshops/", desc: LUNCH_DESC },
+    { series: "lunch", date: "2026-12-01", speaker: "Naomi Simmons-Thorne", url: "../talks-and-workshops/", desc: LUNCH_DESC },
+    { series: "reading", date: "2026-09-01", start: "12:00", end: "13:30", place: "Gregory Hall 107", placeLong: "Gregory Hall, Room 107", address: GREGORY, url: "../rethinking-teaching-and-learning-in-the-age-of-ai/", desc: READING_DESC },
+    { series: "reading", date: "2026-10-06", start: "12:00", end: "13:30", place: "Gregory Hall 107", placeLong: "Gregory Hall, Room 107", address: GREGORY, url: "../rethinking-teaching-and-learning-in-the-age-of-ai/", desc: READING_DESC },
+    { series: "reading", date: "2026-11-03", start: "12:00", end: "13:30", place: "Gregory Hall 107", placeLong: "Gregory Hall, Room 107", address: GREGORY, url: "../rethinking-teaching-and-learning-in-the-age-of-ai/", desc: READING_DESC },
+    { series: "reading", date: "2026-12-08", start: "12:00", end: "13:30", place: "Gregory Hall 107", placeLong: "Gregory Hall, Room 107", address: GREGORY, url: "../rethinking-teaching-and-learning-in-the-age-of-ai/", desc: READING_DESC }
   ];
 
-  /* ------------------------------------------------------------------ helpers */
   var $ = function (id) { return document.getElementById(id); };
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -366,147 +243,126 @@
     return new Date(guess);
   }
   var utcStamp = function (d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
-  function fmtTime(t) { var h = +t.split(":")[0], m = t.split(":")[1]; return (h % 12 || 12) + (m === "00" ? "" : ":" + m) + (h < 12 ? " a.m." : " p.m."); }
-  function timeLabel(e) { return e.start ? fmtTime(e.start) + " \u2013 " + fmtTime(e.end) : "Time announced in the newsletter"; }
-  function fullTitle(e) { return e.speaker ? (e.series === "lunch" ? "Lunch Talk: " + e.speaker : e.speaker + ": " + e.title) : e.title; }
-  function absUrl(u) { return new URL(u, location.href).href; }
+  /* times in the site's own style: 5:30–7:00 PM, 12:00–1:30 PM */
+  function hm(t) { var h = +t.split(":")[0]; return (h % 12 || 12) + ":" + t.split(":")[1]; }
+  function ampm(t) { return +t.split(":")[0] < 12 ? "AM" : "PM"; }
+  function timeRange(e) { return ampm(e.start) === ampm(e.end) ? hm(e.start) + "\u2013" + hm(e.end) + " " + ampm(e.end) : hm(e.start) + " " + ampm(e.start) + "\u2013" + hm(e.end) + " " + ampm(e.end); }
+  var mmdd = function (e) { return pad(e.day.getMonth() + 1) + "/" + pad(e.day.getDate()); };
+  function name(e) { return e.series === "reading" ? "AI and Human Learning Reading Group" : e.speaker; }
+  function summary(e) { return e.series === "lecture" ? e.speaker + ": " + e.title : e.series === "lunch" ? "Lunch Talk: " + e.speaker : SERIES.reading; }
+  function placeText(e) { return e.place ? e.placeLong + ", " + e.address : "Time and place announced in the Forum newsletter"; }
+  var absUrl = function (u) { return new URL(u, location.href).href; };
 
   EVENTS.forEach(function (e, i) { e.id = i; e.day = parseYMD(e.date); });
   EVENTS.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.start || "") < (b.start || "") ? -1 : 1; });
 
-  /* ------------------------------------------------------------------ calendar exports */
   function googleLink(e) {
     var dates;
     if (e.start) dates = utcStamp(chicagoToUTC(e.date, e.start)) + "/" + utcStamp(chicagoToUTC(e.date, e.end));
     else { var n = new Date(e.day); n.setDate(n.getDate() + 1); dates = e.date.replace(/-/g, "") + "/" + ymd(n).replace(/-/g, ""); }
-    var q = new URLSearchParams({ action: "TEMPLATE", text: fullTitle(e), dates: dates, ctz: TZ,
-      details: e.desc + "\n\nMore: " + absUrl(e.url), location: e.address ? e.place + ", " + e.address : e.place });
-    return "https://calendar.google.com/calendar/render?" + q.toString();
+    return "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: summary(e), dates: dates, ctz: TZ,
+      details: e.desc + "\n\nMore information: " + absUrl(e.url), location: placeText(e) }).toString();
   }
-  function icsEscape(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
-  function icsFold(line) { var out = [], s = line; while (s.length > 74) { out.push(s.slice(0, 74)); s = " " + s.slice(74); } out.push(s); return out.join("\r\n"); }
+  function esc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+  function fold(line) { var out = [], s = line; while (s.length > 74) { out.push(s.slice(0, 74)); s = " " + s.slice(74); } out.push(s); return out.join("\r\n"); }
   function vevent(e) {
     var L = ["BEGIN:VEVENT", "UID:fhf-" + e.date + "-" + e.series + "-" + e.id + "@fhf.philosophy.illinois.edu", "DTSTAMP:" + utcStamp(new Date())];
-    if (e.start) { L.push("DTSTART:" + utcStamp(chicagoToUTC(e.date, e.start))); L.push("DTEND:" + utcStamp(chicagoToUTC(e.date, e.end))); }
-    else { var n = new Date(e.day); n.setDate(n.getDate() + 1); L.push("DTSTART;VALUE=DATE:" + e.date.replace(/-/g, "")); L.push("DTEND;VALUE=DATE:" + ymd(n).replace(/-/g, "")); }
-    L.push("SUMMARY:" + icsEscape(fullTitle(e)));
-    L.push("DESCRIPTION:" + icsEscape(e.desc + "\n\nMore: " + absUrl(e.url)));
-    L.push("LOCATION:" + icsEscape(e.address ? e.place + ", " + e.address : e.place));
-    L.push("URL:" + absUrl(e.url));
-    L.push("END:VEVENT");
-    return L.map(icsFold).join("\r\n");
+    if (e.start) L.push("DTSTART:" + utcStamp(chicagoToUTC(e.date, e.start)), "DTEND:" + utcStamp(chicagoToUTC(e.date, e.end)));
+    else { var n = new Date(e.day); n.setDate(n.getDate() + 1); L.push("DTSTART;VALUE=DATE:" + e.date.replace(/-/g, ""), "DTEND;VALUE=DATE:" + ymd(n).replace(/-/g, "")); }
+    L.push("SUMMARY:" + esc(summary(e)), "DESCRIPTION:" + esc(e.desc + "\n\nMore information: " + absUrl(e.url)), "LOCATION:" + esc(placeText(e)), "URL:" + absUrl(e.url), "END:VEVENT");
+    return L.map(fold).join("\r\n");
   }
-  function downloadICS(list, name) {
-    var body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Forum on Human Flourishing in the Digital Age//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-      "X-WR-CALNAME:Human Flourishing in a Digital Age", "X-WR-TIMEZONE:" + TZ].concat(list.map(vevent)).concat(["END:VCALENDAR"]).join("\r\n");
+  function downloadICS(list, filename) {
+    var body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Forum on Human Flourishing in the Digital Age//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "X-WR-CALNAME:Human Flourishing in a Digital Age", "X-WR-TIMEZONE:" + TZ].concat(list.map(vevent), ["END:VCALENDAR"]).join("\r\n");
     var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar;charset=utf-8" }));
-    a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar;charset=utf-8" })); a.download = filename;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
-  /* ------------------------------------------------------------------ state + filters */
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var view = new Date(today.getFullYear(), today.getMonth(), 1);
-  var shown = { lecture: true, lunch: true, reading: true };
-  var visible = function () { return EVENTS.filter(function (e) { return shown[e.series]; }); };
+  var color = function (e) { return "--c:var(--c-" + e.series + ")"; };
 
-  Object.keys(SERIES).forEach(function (k) {
-    var s = SERIES[k], b = document.createElement("button");
-    b.type = "button"; b.className = "fhf-chip"; b.setAttribute("aria-pressed", "true");
-    b.innerHTML = '<span class="fhf-dot" style="background:' + s.c + '"></span>' + s.plural;
-    b.addEventListener("click", function () { shown[k] = !shown[k]; b.setAttribute("aria-pressed", String(shown[k])); render(); });
-    $("fhf-filters").appendChild(b);
-  });
-
-  function styleFor(e) { return "--c:" + SERIES[e.series].c + ";--bg:" + SERIES[e.series].bg; }
-
-  /* ------------------------------------------------------------------ month grid */
   function renderMonth() {
-    $("fhf-month-title").innerHTML = MONTHS[view.getMonth()] + " <span>" + view.getFullYear() + "</span>";
-    var grid = $("fhf-days"); grid.innerHTML = "";
-    var first = new Date(view), start = new Date(first); start.setDate(1 - first.getDay());
-    var weeks = Math.ceil((first.getDay() + new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate()) / 7);
-    var byDay = {}; visible().forEach(function (e) { (byDay[e.date] = byDay[e.date] || []).push(e); });
-    for (var i = 0; i < weeks * 7; i++) {
-      var d = new Date(start); d.setDate(start.getDate() + i);
-      var cell = document.createElement("div"), key = ymd(d), evs = byDay[key] || [];
-      cell.className = "fhf-day" + (d.getMonth() !== view.getMonth() ? " fhf-day--out" : "") + (d.getDay() % 6 === 0 ? " fhf-day--weekend" : "") + (+d === +today ? " fhf-day--today" : "");
-      cell.innerHTML = '<span class="fhf-num"' + (+d === +today ? ' aria-label="Today"' : "") + ">" + d.getDate() + "</span>";
-      if (evs.length) {
-        var wrap = document.createElement("div"); wrap.className = "fhf-pills";
-        evs.forEach(function (e) {
-          var p = document.createElement("button");
-          p.type = "button"; p.className = "fhf-pill" + (e.day < today ? " fhf-past" : ""); p.setAttribute("style", styleFor(e));
-          p.setAttribute("aria-label", fullTitle(e) + ", " + MONTHS[d.getMonth()] + " " + d.getDate() + (e.start ? ", " + fmtTime(e.start) : ""));
-          p.innerHTML = "<b>" + (e.speaker && e.series !== "reading" ? e.speaker : e.title) + "</b><small>" + (e.start ? fmtTime(e.start) + " \u00b7 " : "") + SERIES[e.series].label + "</small>";
-          p.addEventListener("click", function () { openEvent(e); });
-          wrap.appendChild(p);
+    $("fhf-month-title").textContent = MONTHS[view.getMonth()] + " " + view.getFullYear();
+    var prev = new Date(view.getFullYear(), view.getMonth() - 1, 1), next = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+    $("fhf-prev").textContent = "\u2190 " + MONTHS[prev.getMonth()]; $("fhf-prev").setAttribute("aria-label", "Previous month, " + MONTHS[prev.getMonth()] + " " + prev.getFullYear());
+    $("fhf-next").textContent = MONTHS[next.getMonth()] + " \u2192"; $("fhf-next").setAttribute("aria-label", "Next month, " + MONTHS[next.getMonth()] + " " + next.getFullYear());
+    var byDay = {}; EVENTS.forEach(function (e) { (byDay[e.date] = byDay[e.date] || []).push(e); });
+    var start = new Date(view); start.setDate(1 - view.getDay());
+    var weeks = Math.ceil((view.getDay() + new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate()) / 7);
+    var tbody = $("fhf-days"); tbody.innerHTML = "";
+    for (var w = 0; w < weeks; w++) {
+      var tr = document.createElement("tr");
+      for (var k = 0; k < 7; k++) {
+        var d = new Date(start); d.setDate(start.getDate() + w * 7 + k);
+        var td = document.createElement("td");
+        if (d.getMonth() !== view.getMonth()) td.className = "fhf-out";
+        if (+d === +today) td.className += " fhf-today";
+        td.innerHTML = '<span class="fhf-n">' + d.getDate() + "</span>";
+        (byDay[ymd(d)] || []).forEach(function (e) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "fhf-ev"; b.setAttribute("style", color(e));
+          b.textContent = (e.start ? hm(e.start) + " " : "") + (e.series === "reading" ? "Reading Group" : e.speaker);
+          b.setAttribute("aria-label", summary(e) + ", " + MONTHS[e.day.getMonth()] + " " + e.day.getDate());
+          b.addEventListener("click", function () { openEvent(e); });
+          td.appendChild(b);
         });
-        cell.appendChild(wrap);
+        tr.appendChild(td);
       }
-      grid.appendChild(cell);
+      tbody.appendChild(tr);
     }
   }
 
-  /* ------------------------------------------------------------------ agenda */
-  function itemHTML(e) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "fhf-item" + (e.day < today ? " fhf-past" : ""); b.setAttribute("style", styleFor(e));
-    b.innerHTML = '<span class="fhf-date"><small>' + MONTHS[e.day.getMonth()].slice(0, 3) + "</small><strong>" + e.day.getDate() + "</strong></span>" +
-      '<span class="fhf-item__text"><span class="fhf-item__series">' + SERIES[e.series].label + '</span><span class="fhf-item__title">' +
-      (e.speaker || e.title) + '</span><span class="fhf-item__meta">' + (e.start ? fmtTime(e.start) + " \u00b7 " : "") + (e.series === "lunch" ? "Details in newsletter" : e.place) + "</span></span>";
-    b.addEventListener("click", function () { openEvent(e); });
-    var li = document.createElement("li"); li.appendChild(b); return li;
+  /* list lines in the homepage's format: 10/07, 5:30–7:00 PM, CIF 2035 – Farr Curlin */
+  function line(e) {
+    var p = document.createElement("p"); p.className = "wp-block-paragraph";
+    var bits = [mmdd(e)]; if (e.start) bits.push(timeRange(e)); if (e.place) bits.push(e.place);
+    p.innerHTML = "<strong>" + bits.join(", ") + "</strong> \u2013 ";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = name(e) + (e.series === "lunch" ? " (Lunch Talk)" : "");
+    b.addEventListener("click", function () { openEvent(e); }); p.appendChild(b);
+    return p;
   }
-  function renderAgenda() {
-    var box = $("fhf-agenda"); box.innerHTML = "";
-    var list = visible(), up = list.filter(function (e) { return e.day >= today; }).slice(0, 6);
-    var recent = list.filter(function (e) { return e.day < today; }).reverse().slice(0, 4);
-    if (up.length) { var ol = document.createElement("ol"); ol.className = "fhf-list"; up.forEach(function (e) { ol.appendChild(itemHTML(e)); }); box.appendChild(ol); }
-    else box.insertAdjacentHTML("beforeend", '<div class="fhf-empty"><strong>Next season&rsquo;s schedule is coming soon.</strong> Spring 2027 dates will appear here as they are announced. <a href="../mailing-list/">Join the mailing list</a> to hear first.</div>');
-    if (recent.length) {
-      box.insertAdjacentHTML("beforeend", "<h3>Recently</h3>");
-      var ol2 = document.createElement("ol"); ol2.className = "fhf-list"; recent.forEach(function (e) { ol2.appendChild(itemHTML(e)); }); box.appendChild(ol2);
-    }
+  function renderLists() {
+    var up = EVENTS.filter(function (e) { return e.day >= today; }), past = EVENTS.filter(function (e) { return e.day < today && e.day.getFullYear() === today.getFullYear(); }).reverse();
+    var u = $("fhf-upcoming"); u.innerHTML = "";
+    if (up.length) up.forEach(function (e) { u.appendChild(line(e)); });
+    else u.innerHTML = '<p class="wp-block-paragraph">The Spring 2027 schedule will be posted soon. <a href="../mailing-list/">Join our mailing list</a> to hear about upcoming events.</p>';
+    var r = $("fhf-recent"); r.innerHTML = ""; past.forEach(function (e) { r.appendChild(line(e)); });
+    r.previousElementSibling.hidden = !past.length;
   }
 
-  /* ------------------------------------------------------------------ event dialog */
   var dlg = $("fhf-dialog"), current = null;
   function openEvent(e) {
     current = e;
-    dlg.setAttribute("style", styleFor(e));
-    $("fhf-d-series").textContent = SERIES[e.series].label + (e.day < today ? " \u00b7 Past event" : "");
-    $("fhf-d-title").textContent = e.series === "lunch" ? e.speaker : e.title;
-    $("fhf-d-speaker").textContent = e.series === "lunch" ? "Works-in-progress talk" : e.speaker ? e.speaker + (e.affil ? ", " + e.affil : "") : "";
+    $("fhf-d-series").textContent = SERIES[e.series];
+    $("fhf-d-title").textContent = e.series === "lecture" ? e.title : name(e);
+    $("fhf-d-speaker").textContent = e.series === "lecture" ? e.speaker + ", " + e.affil : "";
     var ph = $("fhf-d-photo"); if (e.photo) { ph.src = e.photo; ph.hidden = false; } else { ph.hidden = true; ph.removeAttribute("src"); }
-    $("fhf-d-date").textContent = e.day.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-    $("fhf-d-time").textContent = timeLabel(e) + (e.start ? " CT" : "");
-    $("fhf-d-place").textContent = e.place + (e.address ? " \u00b7 " + e.address : "");
+    $("fhf-d-when").textContent = e.day.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) + (e.start ? ", " + timeRange(e) : "");
+    $("fhf-d-place").textContent = placeText(e);
     $("fhf-d-desc").textContent = e.desc;
-    $("fhf-d-google").href = googleLink(e);
     $("fhf-d-more").href = e.url;
+    $("fhf-d-google").href = googleLink(e);
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
   }
   $("fhf-d-close").addEventListener("click", function () { dlg.close(); });
   dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); });
-  $("fhf-d-ics").addEventListener("click", function () { if (current) downloadICS([current], "fhf-" + current.date + ".ics"); });
-
-  /* ------------------------------------------------------------------ toolbar + subscribe */
+  $("fhf-d-ics").addEventListener("click", function (ev) { ev.preventDefault(); if (current) downloadICS([current], "fhf-" + current.date + ".ics"); });
+  $("fhf-dl-all").addEventListener("click", function (ev) { ev.preventDefault(); downloadICS(EVENTS, "human-flourishing-digital-age.ics"); });
   $("fhf-prev").addEventListener("click", function () { view.setMonth(view.getMonth() - 1); renderMonth(); });
   $("fhf-next").addEventListener("click", function () { view.setMonth(view.getMonth() + 1); renderMonth(); });
   $("fhf-today").addEventListener("click", function () { view = new Date(today.getFullYear(), today.getMonth(), 1); renderMonth(); });
-  $("fhf-dl-all").addEventListener("click", function () { downloadICS(EVENTS, "human-flourishing-digital-age.ics"); });
-  function enable(a, href) { a.href = href; a.removeAttribute("aria-disabled"); a.removeAttribute("role"); a.target = "_blank"; a.rel = "noopener"; var s = a.querySelector(".fhf-soon"); if (s) s.remove(); }
-  if (GOOGLE_CALENDAR_ID) enable($("fhf-sub-google"), "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(GOOGLE_CALENDAR_ID));
-  if (ICS_FEED_URL || GOOGLE_CALENDAR_ID) enable($("fhf-sub-apple"), (ICS_FEED_URL || "https://calendar.google.com/calendar/ical/" + encodeURIComponent(GOOGLE_CALENDAR_ID) + "/public/basic.ics").replace(/^https?:/, "webcal:"));
-  ["fhf-sub-google", "fhf-sub-apple"].forEach(function (id) {
-    var a = $(id); a.addEventListener("click", function (ev) { if (a.getAttribute("aria-disabled") === "true") ev.preventDefault(); });
-    if (a.getAttribute("aria-disabled") === "true") a.title = "Subscribable calendar coming soon";
-  });
 
-  function render() { renderMonth(); renderAgenda(); }
-  render();
+  if (GOOGLE_CALENDAR_ID || ICS_FEED_URL) {
+    $("fhf-sub-text").textContent = "Subscribe to the Forum calendar and new events will appear in your own calendar automatically. You can also download the current schedule, or add individual events from the calendar below.";
+    if (GOOGLE_CALENDAR_ID) { $("fhf-sub-google").href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(GOOGLE_CALENDAR_ID); $("fhf-sub-google-wrap").hidden = false; }
+    $("fhf-sub-apple").href = (ICS_FEED_URL || "https://calendar.google.com/calendar/ical/" + encodeURIComponent(GOOGLE_CALENDAR_ID) + "/public/basic.ics").replace(/^https?:/, "webcal:");
+    $("fhf-sub-apple-wrap").hidden = false;
+  }
+
+  renderMonth(); renderLists();
 })();
 </script>
 </div></article>
