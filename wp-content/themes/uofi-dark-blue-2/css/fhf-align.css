@@ -1,0 +1,43 @@
+/* One shared left edge for the whole site: --ilw-margin--side, the line the
+   Block I square and the footer start on. Loaded last on every page. */
+:root{--theme-content-padding:0px;}
+
+/* --- Header ------------------------------------------------------------ */
+/* Below 1200px the header component sits 8px outside the margin; add it back. */
+@media (max-width:1199.98px){
+  ilw-header{--ilw-margin--side:calc(1.875rem + 8px);}
+  ilw-header #navbar_wrapper_outer{padding-left:1.875rem;padding-right:1.875rem;}
+}
+/* Cancel the component's 9px indent on the department and site names. */
+ilw-header > a[slot="primary-unit"],ilw-header > a[slot="site-name"]{position:relative;left:-9px;}
+/* Give the site name back the width the shift frees, so it wraps no sooner than before. */
+ilw-header > a[slot="site-name"]{display:inline-block;margin-right:-25px;}
+
+/* --- Menu -------------------------------------------------------------- */
+ilw-header #menu-menu-1{margin-left:-9px;}
+@media (min-width:992px){
+  ilw-header #menu-menu-1{margin-left:-17px;}
+  /* Items in the open dropdowns: cancel 20px + 8px + 1px + 8px of nested indents. */
+  ilw-header .dropdown-menu .nav_items{margin-left:-37px !important;}
+}
+
+/* --- Page content ------------------------------------------------------ */
+#primary .entry-content > .wp-block-columns{padding-left:0;padding-right:0;}
+#primary .entry-content > .wp-block-columns:not(.has-background) > .wp-block-column:first-child{padding-left:0;}
+#primary .entry-content > .wp-block-columns:not(.has-background) > .wp-block-column:last-child{padding-right:0;}
+#primary .entry-content > hr.wp-block-separator{margin-left:var(--ilw-margin--side) !important;margin-right:var(--ilw-margin--side) !important;width:auto;}
+#primary .entry-content > pre{padding-left:0 !important;white-space:pre-wrap;}
+#primary .entry-content > .has-text-align-center{text-align:left;}
+/* Photos and names in the first column start at the edge, not centered in it. */
+#primary .entry-content > .wp-block-columns:not(.has-background) > .wp-block-column:first-child .aligncenter{margin-left:0;margin-right:auto;text-align:left;}
+#primary .entry-content > .wp-block-columns:not(.has-background) > .wp-block-column:first-child .has-text-align-center{text-align:left;}
+/* Unshaded image-and-text rows: no inset around the image. */
+#primary .entry-content > .wp-block-media-text:not(.has-background):not(.has-media-on-the-right){padding-left:0 !important;}
+/* Titles on full-width banner photos. */
+#primary .entry-content > .wp-block-cover{padding-left:var(--ilw-margin--side);padding-right:var(--ilw-margin--side);}
+#primary .entry-content > .wp-block-cover .wp-block-cover__inner-container{width:100% !important;max-width:none !important;margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important;}
+#primary .entry-content > .wp-block-cover .wp-block-cover__inner-container > *{max-width:none;margin-left:0 !important;margin-right:0 !important;text-align:left;}
+/* Search box inside the collapsed phone/tablet menu. */
+@media (max-width:989.98px){
+  ilw-header form[slot="search"]{padding-left:1.875rem !important;padding-right:1.875rem !important;}
+}

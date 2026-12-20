@@ -87,12 +87,11 @@
 .profile-card__info{min-width:0;}
 .profile-card__name{font-weight:bold;}
 @media(min-width:768px){
-/* Narrow, centered block; the second column is slimmer because its text is shorter, so the visible content sits centered. */
-#primary > article{max-width:calc(730px + 2 * var(--theme-content-padding,0px));margin-left:auto;margin-right:auto;}
-#primary .people-grid{grid-template-columns:minmax(0,39fr) minmax(0,28fr);column-gap:60px;}
+#primary .people-grid{grid-template-columns:repeat(2,minmax(0,440px));}
 }
 @media(min-width:1020px){.profile-card__photo img{width:100px;height:100px;} .profile-card__name{font-size:115%;}}
 </style>
+<link rel="stylesheet" id="fhf-align-css" href="../wp-content/themes/uofi-dark-blue-2/css/fhf-align.css">
 </head>
 <body class="wp-singular page-template-default page page-id-41 wp-theme-uofi-dark-blue-2 ml-lightbox-excluded metaslider-plugin no-sidebar title-hidden">
 <ilw-page class="ilw-font">
