@@ -41,3 +41,9 @@ ilw-header #menu-menu-1{margin-left:-9px;}
 @media (max-width:989.98px){
   ilw-header form[slot="search"]{padding-left:1.875rem !important;padding-right:1.875rem !important;}
 }
+/* Phones: when columns stack, right-floated images start at the edge, and empty spacer columns take no room. */
+@media (max-width:781.98px){
+  #primary .entry-content > .wp-block-columns .alignright{float:none;margin-left:0;margin-right:0;}
+  #primary .entry-content > .wp-block-columns > .wp-block-column:empty{display:none;}
+  #primary .entry-content > .wp-block-columns:not(.has-background) > .wp-block-column{padding-left:0;padding-right:0;}
+}
